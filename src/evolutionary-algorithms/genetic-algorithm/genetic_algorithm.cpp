@@ -1,4 +1,6 @@
 #include <iostream>
+#include <limits>
+
 #include "../../parameters/parameters.h"
 
 using namespace std;
@@ -40,7 +42,6 @@ void run_GA() {
     aloc_ag_parametros();
 
     int seed = time(NULL);
-    //ESN(int reservoir_size, double sparsity, double spectral_radius_d, int n_out, int input_size, int n_examples, int n_stab, int seed)
     esn = new ESN(reservoir_size, sparsity, spectral_radius_d, n_out, input_size, n_examples, n_stab, seed);
 
     for(int nroExec = 0; nroExec < nroMaxExec; nroExec++) {

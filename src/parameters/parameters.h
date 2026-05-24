@@ -1,6 +1,7 @@
 #ifndef ESN_AG_DEWLL_RATOVIRTUAL_PARAMETERS_H
 #define ESN_AG_DEWLL_RATOVIRTUAL_PARAMETERS_H
 #include <iostream>
+#include "../core/ESN.h"
 using namespace std;
 
 typedef double alelo; // tipo de dado que os alelos podem assumir
@@ -30,11 +31,17 @@ extern int nroMaxExec; // numero de repeticoes do AG
 extern int tamPop, lcrom, maxGen;
 
 // Metodos e Variaveis da ESN
-extern int reservoir_size, n_out; //Parametros ESN
+extern ESN *esn;
+extern int input_size, reservoir_size, n_out, n_stab, n_examples; //Parametros ESN
+extern double spectral_radius_d, sparsity;
 
 // Simulação Parametros
-extern double *bestX, *bestY, *pX, *pY;
+extern double *bestX, *bestY, *pX, *pY, bestFitness;
 extern int nsteps;
+extern double **reservoir_activations_steps; // Ativações do reservatório
+extern double **output_activations_steps; // Ativações da saída
+extern double **best_reservoir_activations_steps; // Melhor ativação do reservatório por passos
+extern double **best_output_activations_steps; // Melhor ativação da saída por passos
 
 // Variaveis para salvar os dados
 extern double *arq_media_fitness, *arq_melhor_fitness; // dados para serem gravados
@@ -42,11 +49,11 @@ extern double **arq_melhor_individuo; // dados para serem gravados
 
 // utils functions
 double *aloc_vectord(int lines);
-
 individuo *aloc_vectorind(int lines);
-
 double **aloc_matrixd(int lines, int collums);
-
 void desaloc_matrixd(double **Matrix, int lines);
+double random_dou(void);
+void multMatrixVect(double *y, double **A, int l_A, int c_A, double *x, int l_x);
+double largEig(double **M, int l , int c);
 
 #endif //ESN_AG_DEWLL_RATOVIRTUAL_PARAMETERS_H

@@ -1,8 +1,14 @@
 #include "parameters.h"
 
 // Metodos e Variaveis da ESN
+ESN *esn;
+int input_size = 8;
 int reservoir_size = 30;
 int n_out = 4;
+double spectral_radius_d = 0.95;
+double sparsity = 0.1;
+int n_stab = 10;
+int n_examples = 10;
 
 // Variaveis Globais
 populacao popVelha , popNova;
@@ -16,6 +22,11 @@ int tamPop = 100;
 // Simulação Parametros
 double *bestX, *bestY, *pX, *pY;
 int nsteps = 300;
+double bestFitness;
+double** reservoir_activations_steps = nullptr;
+double** output_activations_steps = nullptr;
+double** best_reservoir_activations_steps = nullptr;
+double** best_output_activations_steps = nullptr;
 
 // Variaveis para salvar os dados
 double *arq_media_fitness, *arq_melhor_fitness; // dados para serem gravados
