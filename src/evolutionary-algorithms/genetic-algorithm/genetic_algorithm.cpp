@@ -1,0 +1,61 @@
+#include <iostream>
+#include "../../parameters/parameters.h"
+
+using namespace std;
+
+void aloc_ag_parametros() {
+    arq_media_fitness = aloc_vectord(maxGen+1);
+    arq_melhor_fitness = aloc_vectord(maxGen+1);
+    popVelha.indiv = aloc_vectorind(tamPop);
+    popNova.indiv = aloc_vectorind(tamPop);
+    for (int num_ind=0;num_ind<tamPop;num_ind++){
+        popVelha.indiv[num_ind].cromossomo = aloc_vectord(lcrom);
+        popNova.indiv[num_ind].cromossomo = aloc_vectord(lcrom);
+    }
+    arq_melhor_individuo = aloc_matrixd(maxGen+1,lcrom);
+
+    pX = new double[nsteps+1];
+    pY = new double[nsteps+1];
+    bestX = new double[nsteps+1];
+    bestY = new double[nsteps+1];
+}
+
+void desaloc_ag_parametros() {
+    delete [] pX;
+    delete [] pY;
+    delete [] bestX;
+    delete [] bestY;
+    delete [] arq_media_fitness;
+    delete [] arq_melhor_fitness;
+    for (int num_ind=0; num_ind<tamPop; num_ind++){
+        delete [] popVelha.indiv[num_ind].cromossomo;
+        delete [] popNova.indiv[num_ind].cromossomo;
+    }
+    delete [] popVelha.indiv;
+    delete [] popNova.indiv;
+    desaloc_matrixd(arq_melhor_individuo,maxGen+1);
+}
+
+void run_GA() {
+    aloc_ag_parametros();
+
+    int seed = time(NULL);
+    //ESN(int reservoir_size, double sparsity, double spectral_radius_d, int n_out, int input_size, int n_examples, int n_stab, int seed)
+    esn = new ESN(reservoir_size, sparsity, spectral_radius_d, n_out, input_size, n_examples, n_stab, seed);
+
+    for(int nroExec = 0; nroExec < nroMaxExec; nroExec++) {
+        bestFitness = numeric_limits<double>::min();			//menor double negativo
+        random2 = new Random(1,nroExec+1);					// semente para gerar os numeros aleatorios
+
+
+
+        // Visualizacao
+        cout<<"\tExecucao: "<<nroExec<<endl<<endl;
+        algGen(nroExec);									// chama a execucao do AG para uma semente aleatoria
+
+        delete random2;
+        delete esn;
+    }//for
+
+    desaloc_ag_parametros();
+}

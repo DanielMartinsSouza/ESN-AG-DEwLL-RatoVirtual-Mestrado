@@ -4,4 +4,8 @@ project(ESN_AG_DEwLL_RatoVirtual)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(ESN_AG_DEwLL_RatoVirtual main.cpp
+        src/evolutionary-algorithms/genetic-algorithm/genetic_algorithm.cpp
+        src/parameters/parameters.cpp
+        src/parameters/parameters.h
+        src/utils/utils_functions.cpp
 )

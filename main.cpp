@@ -1,4 +1,5 @@
 #include <iostream>
+#include "src/parameters/parameters.h"
 
 using namespace std;
 
