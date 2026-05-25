@@ -16,10 +16,12 @@ Random *random2;
 double beta = 0.5;
 
 // Variaveis AG
+double taxaCross = 0.6;								// taxa de crossover
+double taxaMut = 1.0/lcrom;							// taxa de mutacao
 int tamTorneio = 3; // tamanho do torneio (usado na selecao por torneio)
 bool elitismo = true; // true: elitismo ; false: sem elitismo
-int nroMaxExec = 30; //30 // numero de repeticoes do AG
-int maxGen = 500; //500 // numero maximo de geracoes
+int nroMaxExec = 10; //30 // numero de repeticoes do AG
+int maxGen = 50; //500 // numero maximo de geracoes
 int lcrom = (reservoir_size + 1) * n_out;
 int tamPop = 100;
 

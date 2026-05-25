@@ -31,10 +31,12 @@ extern double beta;
 double calcFitness(alelo *indiv);
 
 // Metodos e Variaveis do AG
-void run_GA();
-void estatistica(populacao *pop, int gen);
-void geracao(int gen);
+void ga_run();
+void ga_estatistica(populacao *pop, int gen);
+void ga_geracao(int gen);
 int ga_selecao(populacao *pop, int j);
+void ga_crossover(alelo *pai1, alelo *pai2, alelo *filho1 , alelo *filho2 ,  int j );
+extern double taxaCross , taxaMut; // taxas de crossover e mutacao
 extern bool elitismo; // true: elitismo ; false: sem elitismo
 extern int tamTorneio; // tamanho do torneio (usado na selecao por torneio)
 extern int nroMaxExec; // numero de repeticoes do AG

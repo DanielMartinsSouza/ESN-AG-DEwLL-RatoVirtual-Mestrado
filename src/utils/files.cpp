@@ -1,116 +1,100 @@
+#include <fstream>
+#include <iomanip>
 #include <iostream>
 #include "../parameters/parameters.h"
 using namespace std;
 
 char nameDir[] = "output";
 
-void apaga_arquivos(int nroExec)
-{
-    char nome[64];
+void apaga_arquivos(int nroExec) {
+    string nome;
 
-    sprintf(nome,"%s/pop_%d.dat", nameDir, nroExec);
-    remove(nome);
-    sprintf(nome,"%s/MelhoresIndividuos_%d.dat", nameDir, nroExec);
-    remove(nome);
-    sprintf(nome,"%s/fit_%d.dat", nameDir, nroExec);
-    remove(nome);
-    sprintf(nome,"%s/mfi_%d.dat", nameDir, nroExec);
-    remove(nome);
+    nome = string(nameDir) + "/pop_" + to_string(nroExec) + ".dat";
+    remove(nome.c_str());
+
+    nome = string(nameDir) + "/MelhoresIndividuos_" + to_string(nroExec) + ".dat";
+    remove(nome.c_str());
+
+    nome = string(nameDir) + "/fit_" + to_string(nroExec) + ".dat";
+    remove(nome.c_str());
+
+    nome = string(nameDir) + "/mfi_" + to_string(nroExec) + ".dat";
+    remove(nome.c_str());
+
     cout << "Arquivos apagados com sucesso!" << endl << endl;
 }
 
-void arq_saida(int nroExec)
-{
-    //mkdir(nameDir);
-
+void arq_saida(int nroExec) {
     int i;
-    FILE *Fit_arq,*Melfit_arq;
-    char *nome_p;
-    char nome[64];
-
-    nome_p = nome;
+    int gene;
 
     // Media do Fitness da Populacao
-    sprintf(nome,"%s/fit_%d.dat",nameDir, nroExec);
-    if ((Fit_arq = fopen(nome_p,"at+"))==NULL) {
-        cout<<"O arquivo de gravacao dos dados de Media do Fitness nao pode ser aberto "<<endl;
+    string filename_fit = string(nameDir) + "/fit_" + to_string(nroExec) + ".dat";
+    ofstream ofs_fit(filename_fit, ios::app);
+    if (!ofs_fit.is_open()) {
+        cout << "O arquivo de gravacao dos dados de Media do Fitness nao pode ser aberto " << endl;
         exit(1);
     }
-    for (i = 1; i <= maxGen; i++)
-        fprintf(Fit_arq,"%.3lf\n",arq_media_fitness[i]);
-
-    fclose(Fit_arq);
+    for (i = 1; i <= maxGen; i++) {
+        ofs_fit << fixed << setprecision(3) << arq_media_fitness[i] << "\n";
+    }
+    ofs_fit.close();
 
 
     // Fitness do Melhor Individuo de Cada Geracao
-    sprintf(nome,"%s/mfi_%d.dat",nameDir, nroExec);
-    if ((Melfit_arq = fopen(nome_p,"at+"))==NULL) {
-        cout<<"O arquivo de gravacao dos dados de Melhor Fitness nao pode ser aberto "<<endl;
+    string filename_mfi = string(nameDir) + "/mfi_" + to_string(nroExec) + ".dat";
+    ofstream ofs_mfi(filename_mfi, ios::app);
+    if (!ofs_mfi.is_open()) {
+        cout << "O arquivo de gravacao dos dados de Melhor Fitness nao pode ser aberto " << endl;
         exit(1);
     }
-    for (i = 1 ; i <= maxGen; i++)
-        fprintf(Melfit_arq,"%.3lf\n",arq_melhor_fitness[i]);
-
-    fclose(Melfit_arq);
-
-    //Melhor Individuo de Cada Geracao
-    FILE *arq;
-    int gene;
-
-    sprintf(nome,"%s/MelhoresIndividuos_%d.dat", nameDir, nroExec);
-    arq = fopen(nome, "at+");
-
-    if(arq != NULL)
-    {
-        for(i = 1; i <= maxGen ; i++) {
-            for(gene = 0; gene < lcrom; gene++)
-                fprintf(arq, "%lf ",arq_melhor_individuo[i][gene] );
-            fprintf(arq, "\n");
-        }
-        int closeResult = fclose(arq);
-        if(closeResult == 0)
-            cout << "\nMelhores Individuos salvos com sucesso!" << endl;
-        else
-            cout << "\nErro ao fechar o arquivo!" << endl;
+    for (i = 1; i <= maxGen; i++) {
+        ofs_mfi << fixed << setprecision(3) << arq_melhor_fitness[i] << "\n";
     }
-    else
+    ofs_mfi.close();
+
+
+    // Melhor Individuo de Cada Geracao
+    string filename_best = string(nameDir) + "/MelhoresIndividuos_" + to_string(nroExec) + ".dat";
+    ofstream ofs_best(filename_best, ios::app);
+    if (ofs_best.is_open()) {
+        for (i = 1; i <= maxGen; i++) {
+            for (gene = 0; gene < lcrom; gene++) {
+                ofs_best << arq_melhor_individuo[i][gene] << " ";
+            }
+            ofs_best << "\n";
+        }
+        ofs_best.close();
+        cout << "\nMelhores Individuos salvos com sucesso!" << endl;
+    } else {
         cout << "\nErro ao abrir o arquivo!" << endl;
+    }
 
     salv_pop(nroExec);
 }
 
-void salv_pop(int nroExec)
-{
+void salv_pop(int nroExec) {
     int i, gene;
-    FILE *Pop_arq;
-    char nome[64];
+    string filename = string(nameDir) + "/pop_" + to_string(nroExec) + ".dat";
+    ofstream ofs(filename);
 
-    sprintf(nome,"%s/pop_%d.dat", nameDir, nroExec);
-    Pop_arq = fopen(nome, "wt");
-
-    if(Pop_arq != NULL)
-    {
-        //Salva popula��o
-        for(i = 0; i < tamPop; i++){
-            for(gene = 0; gene < lcrom ; gene++)
-                fprintf(Pop_arq, "%lf ",popVelha.indiv[i].cromossomo[gene]);
-            fprintf(Pop_arq, "%lf ",popVelha.indiv[i].fitness);
-            fprintf(Pop_arq, "\n");
+    if (ofs.is_open()) {
+        // Salva populacao
+        for (i = 0; i < tamPop; i++) {
+            for (gene = 0; gene < lcrom; gene++) {
+                ofs << popVelha.indiv[i].cromossomo[gene] << " ";
+            }
+            ofs << popVelha.indiv[i].fitness << "\n";
         }
-        fprintf(Pop_arq, "%lf ",popVelha.somaFitness); //soma fitness
-        fprintf(Pop_arq, "%lf ",popVelha.maxFitness ); //maior fitness
-        fprintf(Pop_arq, "%d ",popVelha.melhorIndividuo ); //melhor individuo
-        fprintf(Pop_arq, "%d ",popVelha.melhorIndividuo2 ); //melhor2 individuo
-        fprintf(Pop_arq, "%lf ",popVelha.mediaFitness); //media fitness
+        ofs << popVelha.somaFitness << " ";      // soma fitness
+        ofs << popVelha.maxFitness << " ";       // maior fitness
+        ofs << popVelha.melhorIndividuo << " ";  // melhor individuo
+        ofs << popVelha.melhorIndividuo2 << " "; // melhor2 individuo
+        ofs << popVelha.mediaFitness << "\n";    // media fitness
+        ofs.close();
 
-
-        int closeResult = fclose(Pop_arq);
-        if(closeResult == 0)
-            cout << "Populacao salva com sucesso!" << endl;
-        else
-            cout << "\nErro ao fechar o arquivo pop.dat!" << endl;
-    }
-    else
+        cout << "Populacao salva com sucesso!" << endl;
+    } else {
         cout << "\nErro ao abrir o arquivo pop.dat!" << endl;
-
+    }
 }

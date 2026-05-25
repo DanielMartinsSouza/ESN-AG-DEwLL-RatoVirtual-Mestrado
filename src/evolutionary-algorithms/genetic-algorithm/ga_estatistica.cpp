@@ -1,6 +1,6 @@
 #include "../../parameters/parameters.h"
 
-void estatistica(populacao* pop, const int genAtual)
+void ga_estatistica(populacao* pop, const int genAtual)
 {
     int j;
 

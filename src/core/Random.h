@@ -10,7 +10,7 @@ private:
     long *idum; //random seed.
     long double (*ran)(long *idum); //pointer to the random function.
     bool hasNextGaussian; //true if there is a next gaussian value defined.
-    //float nextNextGaussian; //next gaussian value defined if there is one.
+    float nextNextGaussian; //next gaussian value defined if there is one.
 
 public:
     Random(int function, long seed);
@@ -19,6 +19,8 @@ public:
     long double nextFloat(long double min, long double max);
 
     long double nextFloat();
+
+    long double nextGaussian(long double m, long double sd);
 };
 
 

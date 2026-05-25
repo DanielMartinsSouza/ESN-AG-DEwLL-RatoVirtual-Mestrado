@@ -5,7 +5,7 @@ using namespace std;
 
 int main() {
 
-    run_GA();
+    ga_run();
 
     return 0;
 }

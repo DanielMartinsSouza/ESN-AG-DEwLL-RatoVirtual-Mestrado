@@ -2,7 +2,7 @@
 #include "../../parameters/parameters.h"
 using namespace std;
 
-void geracao(int gen) {
+void ga_geracao(int gen) {
     int j = 0, pai1, pai2;
 
     do {
