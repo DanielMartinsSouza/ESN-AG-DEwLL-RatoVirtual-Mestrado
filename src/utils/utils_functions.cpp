@@ -117,3 +117,8 @@ double largEig(double** M, int l, int c) {
     delete[] y; delete[] x;
     return b;
 }
+
+int random_int(int L_range, int H_range)
+{
+    return(  (int) ( (rand()/(RAND_MAX+1.0))*(H_range-L_range+1)+L_range ) );  // random integer beteween [L_range and H_range]
+}

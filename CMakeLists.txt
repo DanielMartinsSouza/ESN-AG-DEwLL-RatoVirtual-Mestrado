@@ -16,4 +16,6 @@ add_executable(ESN_AG_DEwLL_RatoVirtual main.cpp
         src/core/nr_ran.h
         src/utils/files.cpp
         src/evolutionary-algorithms/fitness.cpp
+        src/core/Simulador.cpp
+        src/core/Simulador.h
 )

@@ -1,6 +1,30 @@
 #include <iostream>
 #include "../parameters/parameters.h"
+#include "../core/Simulador.h"
 using namespace std;
+
+double * aloc_esn_parametros() {
+	reservoir_activations_steps = new double*[nsteps];
+	output_activations_steps = new double*[nsteps];
+	for (int i = 0; i < nsteps; i++)
+	{
+		reservoir_activations_steps[i] = new double[reservoir_size];
+		output_activations_steps[i] = new double[n_out];
+	}
+	double* acoes = new double[nsteps];
+	return acoes;
+}
+
+void desaloc_esn_parametros(double *acoes) {
+	for (int i = 0; i < nsteps; ++i)
+	{
+		delete[] reservoir_activations_steps[i];
+		delete[] output_activations_steps[i];
+	}
+	delete[] reservoir_activations_steps;
+	delete[] output_activations_steps;
+	delete[] acoes;
+}
 
 double calcFitness(alelo *indiv) {
 
@@ -10,13 +34,12 @@ double calcFitness(alelo *indiv) {
 	double *in30;
 	Simulador *simulador = new Simulador(200,120);
 	//variaveis
-	double beta = 6;
 	int memory = 10;
 	double alpha = 0.07;
-	double prevRd[memory][8];
+	double prevRd[memory][input_size];
 
 	for(int i = 0; i < memory; i++)
-		for(int j = 0; j < 8; j++)
+		for(int j = 0; j < input_size; j++)
 			prevRd[i][j] = -1;
 
 	//Pesos do repositorio
@@ -32,17 +55,17 @@ double calcFitness(alelo *indiv) {
 	int n1 = 0;
 	int n2 = 0;
 	int n3 = 0;
+	double *acoes = aloc_esn_parametros();
 	st_pos = 0; //para salvar as posicoes (300 ou 1800 passos)
 	for(int step = 0; step < nsteps; step++){
-		act = false;
 
 		in10 = simulador->readSensor(10);
 		in30 = simulador->readSensor(30);
 
-		double *in = new double[8];
-		for(int j = 0; j < 4; j++){
+		double *in = new double[input_size];
+		for(int j = 0; j < (input_size/2); j++){
 			in[j] = in10[j];
-			in[j+4] = in30[j];
+			in[j+(input_size/2)] = in30[j];
 		}
 
 
@@ -51,31 +74,23 @@ double calcFitness(alelo *indiv) {
 
 		out = new double[n_out];
 
-		esn->move(in,out);
+		esn->move(in,out,step);
 
 		//Define qual movimento vai ser executado (movimento correspondete a maior saida)
 		int action = 0;
-		int action2 = 0;
 
 		for(int i = 1; i < n_out; i++){
 			if(out[i] > out[action]){
-				action2 = action;
 				action = i;
-			} else {
-				if(out[i] > out[action2]) action2 = i;
 			}
 		}
 
 		delete [] out;
 
-		simulador->execute(action, action2, 10);
-
-		int acao;
-		if(act) acao = action2;
-		else acao = action;
+		simulador->execute(action, 10, acoes, step);
 
 		//SWITCH
-		switch (acao)
+		switch (action)
 		{
 			case 0 :
 				/** Bloco Rotacionar 45° **/
@@ -103,7 +118,7 @@ double calcFitness(alelo *indiv) {
 					if(m < 0) m = memory + m;
 
 					equal = 1;
-					for(int s = 0; s < 8; s++){
+					for(int s = 0; s < input_size; s++){
 						if(prevRd[m][s] != in[s]) {
 							equal = 0;
 							break;
@@ -131,7 +146,7 @@ double calcFitness(alelo *indiv) {
 		}//switch
 
 		//memoria do rato - n(memory) ultimas leituras dos sensores (n passos)
-		for(int k = 0; k < 8; k++)
+		for(int k = 0; k < input_size; k++)
 			prevRd[step%memory][k] = in[k];
 
 		//srand(time(NULL));
@@ -174,7 +189,24 @@ double calcFitness(alelo *indiv) {
 		gDireto = ganhouDireto;
 		gProbMem = ganhouProbMem;
 		pBeta = perdeuBeta;
+
+		// Atualizar as ativações globais para o melhor fitness
+		for (int step = 0; step < nsteps; step++)
+		{
+			bestAcoes[step] = acoes[step];
+			for (int i = 0; i < reservoir_size; i++)
+			{
+				best_reservoir_activations_steps[step][i] = reservoir_activations_steps[step][i];
+			}
+			for (int i = 0; i < n_out; i++)
+			{
+				best_output_activations_steps[step][i] = output_activations_steps[step][i];
+			}
+		}
 	}
+
+	// Desalocar matrizes de ativações
+	desaloc_esn_parametros(acoes);
 
 	return Fitness / (double)nsteps;
 }

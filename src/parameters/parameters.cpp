@@ -13,6 +13,7 @@ int n_examples = 10;
 // Variaveis Globais
 populacao popVelha , popNova;
 Random *random2;
+double beta = 0.5;
 
 // Variaveis AG
 int nroMaxExec = 30; //30 // numero de repeticoes do AG
@@ -23,7 +24,16 @@ int tamPop = 100;
 // Simulação Parametros
 double *bestX, *bestY, *pX, *pY;
 int nsteps = 300;
+int st_pos;
 double bestFitness;
+double* bestAcoes;
+int nForward;//numero de vezes que andou pra frente
+int nRot45;
+int nRotInv45;
+int nRot90;
+int gDireto;
+int gProbMem;
+int pBeta;
 double** reservoir_activations_steps = nullptr;
 double** output_activations_steps = nullptr;
 double** best_reservoir_activations_steps = nullptr;

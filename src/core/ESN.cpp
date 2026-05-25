@@ -1,4 +1,6 @@
 #include "ESN.h"
+
+#include <cmath>
 #include <iostream>
 #include "../parameters/parameters.h"
 using namespace std;
@@ -111,5 +113,51 @@ void ESN::setWout(const double *weight) const {
             W_out[i][j] = weight[k];
             k++;
         }
+    }
+}
+
+void ESN::clean_z() {
+    for (int i = 0; i < reservoir_size; i++) {
+        z_old[i] = 0;
+    }
+}
+
+void ESN::move(double *in, double *out, int step) {
+    double *z;
+
+    z = aloc_vectord(reservoir_size);
+
+    output(in, z, out, step);
+
+    delete [] z;
+}
+
+void ESN::output(double *u, double *z, double *y, int step) {
+    int i, j;
+    double sum_u;
+
+    // Activation of the neurons in the hidden layer 1 (reservoir)
+    for (i = 0; i < reservoir_size; i++) {
+        sum_u = res_neurons[i].bias;
+        for (j = 0; j < input_size; j++)
+            sum_u = sum_u + u[j] * W_in[i][j];
+        for (j = 0; j < reservoir_size; j++)
+            sum_u = sum_u + z_old[j] * W[i][j];
+        z[i] = tanh(1.0 * sum_u); // Tangent hiperbolic with half-slope a=2
+        reservoir_activations_steps[step][i] = z[i];
+    }
+
+    for (i = 0; i < reservoir_size; i++) {
+        z_old[i] = z[i];
+    }
+
+    // Activation of the output units
+    for (i = 0; i < n_out; i++) {
+        sum_u = out_neurons[i].bias;
+        //duvida: tem que escalar W_out?
+        for (j = 0; j < reservoir_size; j++)
+            sum_u = sum_u + z[j] * W_out[i][j];
+        y[i] = sum_u;
+        output_activations_steps[step][i] = y[i];
     }
 }

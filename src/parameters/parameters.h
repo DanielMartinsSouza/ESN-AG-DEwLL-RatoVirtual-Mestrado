@@ -25,6 +25,7 @@ typedef struct {
 // Variaveis Globais
 extern populacao popVelha, popNova;
 extern Random *random2;
+extern double beta;
 
 // Fitness
 double calcFitness(alelo *indiv);
@@ -40,8 +41,8 @@ extern int input_size, reservoir_size, n_out, n_stab, n_examples; //Parametros E
 extern double spectral_radius_d, sparsity;
 
 // Simulação Parametros
-extern double *bestX, *bestY, *pX, *pY, bestFitness;
-extern int nsteps;
+extern double *bestX, *bestY, *pX, *pY, bestFitness, *bestAcoes;
+extern int st_pos, nsteps, nForward, nRot45, nRot90, nRotInv45, gDireto, gProbMem, pBeta;
 extern double **reservoir_activations_steps; // Ativações do reservatório
 extern double **output_activations_steps; // Ativações da saída
 extern double **best_reservoir_activations_steps; // Melhor ativação do reservatório por passos
@@ -59,6 +60,7 @@ void desaloc_matrixd(double **Matrix, int lines);
 double random_dou(void);
 void multMatrixVect(double *y, double **A, int l_A, int c_A, double *x, int l_x);
 double largEig(double **M, int l , int c);
+int random_int(int L_range, int H_range);
 
 // files
 void apaga_arquivos(int nroExec);

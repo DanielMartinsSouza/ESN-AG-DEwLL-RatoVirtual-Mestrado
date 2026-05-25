@@ -32,6 +32,11 @@ public:
         int n_stab, int seed);
     ~ESN();
     void setWout(const double *weight) const;
+    void clean_z();
+
+    void move(double * in, double * out, int step);
+
+    void output(double *u, double *z, double *y, int step);
 };
 
 
