@@ -12,6 +12,7 @@ int n_examples = 10;
 
 // Variaveis Globais
 populacao popVelha , popNova;
+Random *random2;
 
 // Variaveis AG
 int nroMaxExec = 30; //30 // numero de repeticoes do AG

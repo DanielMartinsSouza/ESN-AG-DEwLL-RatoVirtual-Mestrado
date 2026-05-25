@@ -10,4 +10,8 @@ add_executable(ESN_AG_DEwLL_RatoVirtual main.cpp
         src/utils/utils_functions.cpp
         src/core/ESN.cpp
         src/core/ESN.h
+        src/core/Random.cpp
+        src/core/Random.h
+        src/core/nr_ran.cpp
+        src/core/nr_ran.h
 )

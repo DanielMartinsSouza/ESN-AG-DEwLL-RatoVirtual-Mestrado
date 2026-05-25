@@ -2,6 +2,7 @@
 #define ESN_AG_DEWLL_RATOVIRTUAL_PARAMETERS_H
 #include <iostream>
 #include "../core/ESN.h"
+#include "../core/Random.h"
 using namespace std;
 
 typedef double alelo; // tipo de dado que os alelos podem assumir
@@ -23,10 +24,10 @@ typedef struct {
 
 // Variaveis Globais
 extern populacao popVelha, popNova;
+extern Random *random2;
 
 // Metodos e Variaveis do AG
 void run_GA();
-
 extern int nroMaxExec; // numero de repeticoes do AG
 extern int tamPop, lcrom, maxGen;
 
