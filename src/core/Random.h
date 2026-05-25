@@ -15,6 +15,10 @@ private:
 public:
     Random(int function, long seed);
     ~Random();
+
+    long double nextFloat(long double min, long double max);
+
+    long double nextFloat();
 };
 
 

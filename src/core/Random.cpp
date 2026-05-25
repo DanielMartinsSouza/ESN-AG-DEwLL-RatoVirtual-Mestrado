@@ -27,3 +27,11 @@ Random::~Random()
 {
     delete idum;
 }
+
+long double Random::nextFloat(long double min, long double max) {
+    return  nextFloat() * (max-min) + min;
+}
+
+long double Random::nextFloat() {
+    return (*ran)(idum);
+}

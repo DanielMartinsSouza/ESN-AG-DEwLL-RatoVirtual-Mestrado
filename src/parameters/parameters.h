@@ -26,6 +26,9 @@ typedef struct {
 extern populacao popVelha, popNova;
 extern Random *random2;
 
+// Fitness
+double calcFitness(alelo *indiv);
+
 // Metodos e Variaveis do AG
 void run_GA();
 extern int nroMaxExec; // numero de repeticoes do AG
@@ -56,5 +59,8 @@ void desaloc_matrixd(double **Matrix, int lines);
 double random_dou(void);
 void multMatrixVect(double *y, double **A, int l_A, int c_A, double *x, int l_x);
 double largEig(double **M, int l , int c);
+
+// files
+void apaga_arquivos(int nroExec);
 
 #endif //ESN_AG_DEWLL_RATOVIRTUAL_PARAMETERS_H
