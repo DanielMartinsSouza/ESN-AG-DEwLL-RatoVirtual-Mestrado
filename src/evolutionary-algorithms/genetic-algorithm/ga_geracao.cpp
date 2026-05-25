@@ -7,11 +7,11 @@ void geracao(int gen) {
 
     do {
         // Escolha dos Pais
-        pai1 = selecao(&popVelha, j);
-        pai2 = selecao(&popVelha, j + 1);
+        pai1 = ga_selecao(&popVelha, j);
+        pai2 = ga_selecao(&popVelha, j + 1);
 
         // Reproducao
-        crossover(popVelha.indiv[pai1].cromossomo, popVelha.indiv[pai2].cromossomo, popNova.indiv[j].cromossomo,
+        ga_crossover(popVelha.indiv[pai1].cromossomo, popVelha.indiv[pai2].cromossomo, popNova.indiv[j].cromossomo,
                   popNova.indiv[j + 1].cromossomo, j);
 
 

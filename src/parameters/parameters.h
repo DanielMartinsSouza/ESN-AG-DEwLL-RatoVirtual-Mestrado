@@ -32,8 +32,11 @@ double calcFitness(alelo *indiv);
 
 // Metodos e Variaveis do AG
 void run_GA();
-void estatistica( populacao *pop, int gen);
+void estatistica(populacao *pop, int gen);
 void geracao(int gen);
+int ga_selecao(populacao *pop, int j);
+extern bool elitismo; // true: elitismo ; false: sem elitismo
+extern int tamTorneio; // tamanho do torneio (usado na selecao por torneio)
 extern int nroMaxExec; // numero de repeticoes do AG
 extern int tamPop, lcrom, maxGen;
 
@@ -56,17 +59,26 @@ extern double **arq_melhor_individuo; // dados para serem gravados
 
 // utils functions
 double *aloc_vectord(int lines);
+
 individuo *aloc_vectorind(int lines);
+
 double **aloc_matrixd(int lines, int collums);
+
 void desaloc_matrixd(double **Matrix, int lines);
+
 double random_dou(void);
+
 void multMatrixVect(double *y, double **A, int l_A, int c_A, double *x, int l_x);
-double largEig(double **M, int l , int c);
+
+double largEig(double **M, int l, int c);
+
 int random_int(int L_range, int H_range);
 
 // files
 void apaga_arquivos(int nroExec);
+
 void arq_saida(int nroExec);
+
 void salv_pop(int nroExec);
 
 #endif //ESN_AG_DEWLL_RATOVIRTUAL_PARAMETERS_H

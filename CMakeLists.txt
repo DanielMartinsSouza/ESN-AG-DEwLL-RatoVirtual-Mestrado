@@ -20,4 +20,6 @@ add_executable(ESN_AG_DEwLL_RatoVirtual main.cpp
         src/core/Simulador.h
         src/evolutionary-algorithms/genetic-algorithm/ga_estatistica.cpp
         src/evolutionary-algorithms/genetic-algorithm/ga_geracao.cpp
+        src/evolutionary-algorithms/genetic-algorithm/ga_selecao.cpp
+        src/evolutionary-algorithms/genetic-algorithm/ga_reproducao.cpp
 )

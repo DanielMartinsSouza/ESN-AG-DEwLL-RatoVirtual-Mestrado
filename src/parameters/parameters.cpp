@@ -16,6 +16,8 @@ Random *random2;
 double beta = 0.5;
 
 // Variaveis AG
+int tamTorneio = 3; // tamanho do torneio (usado na selecao por torneio)
+bool elitismo = true; // true: elitismo ; false: sem elitismo
 int nroMaxExec = 30; //30 // numero de repeticoes do AG
 int maxGen = 500; //500 // numero maximo de geracoes
 int lcrom = (reservoir_size + 1) * n_out;
