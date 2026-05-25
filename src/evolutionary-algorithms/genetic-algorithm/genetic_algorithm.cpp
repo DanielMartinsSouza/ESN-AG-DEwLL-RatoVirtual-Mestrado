@@ -38,21 +38,27 @@ void desaloc_ag_parametros() {
     desaloc_matrixd(arq_melhor_individuo, maxGen + 1);
 }
 
-void inicializacao(int nroExec) {
+void impressao(populacao *pop, int gen) {
+    cout << "Geracao: " << gen << endl;
+    cout << "Individuo com melhor fitness: " << pop->melhorIndividuo << endl;
+    cout << "Fitness do melhor Individuo: " << pop->maxFitness << endl;
+    cout << "Media do Fitness da geracao: " << pop->mediaFitness << endl << endl << endl;
+}
 
+void inicializacao(int nroExec) {
     apaga_arquivos(nroExec);
     int gene, numIndiv = 0;
 
-    while( numIndiv < tamPop) {
+    while (numIndiv < tamPop) {
         for (gene = 0; gene < lcrom; gene++) {
-            popVelha.indiv[numIndiv].cromossomo[gene] = random2->nextFloat(-1,1) ;
+            popVelha.indiv[numIndiv].cromossomo[gene] = random2->nextFloat(-1, 1);
         }
-        popVelha.indiv[numIndiv].fitness = calcFitness( popVelha.indiv[numIndiv].cromossomo);	// Armazena Fitness do Individuo
+        popVelha.indiv[numIndiv].fitness = calcFitness(popVelha.indiv[numIndiv].cromossomo);
+        // Armazena Fitness do Individuo
         numIndiv++;
     }
-    estatistica( &popVelha,0);
-    impressao(&popVelha,0);
-
+    estatistica(&popVelha, 0);
+    impressao(&popVelha, 0);
 }
 
 void algGen(int nroExec) {

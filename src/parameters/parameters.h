@@ -32,6 +32,8 @@ double calcFitness(alelo *indiv);
 
 // Metodos e Variaveis do AG
 void run_GA();
+void estatistica( populacao *pop, int gen);
+void geracao(int gen);
 extern int nroMaxExec; // numero de repeticoes do AG
 extern int tamPop, lcrom, maxGen;
 
@@ -64,5 +66,7 @@ int random_int(int L_range, int H_range);
 
 // files
 void apaga_arquivos(int nroExec);
+void arq_saida(int nroExec);
+void salv_pop(int nroExec);
 
 #endif //ESN_AG_DEWLL_RATOVIRTUAL_PARAMETERS_H
