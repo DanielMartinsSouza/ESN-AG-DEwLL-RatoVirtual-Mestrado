@@ -3,42 +3,37 @@
 
 using namespace std;
 
-int selecaoElitismo(populacao *pop , int j)
-{
+int selecaoElitismo(populacao *pop, int j) {
     int individuoEscolhido;
 
-    if (j == 0){
+    if (j == 0) {
         individuoEscolhido = pop->melhorIndividuo;
-    }
-    else {
+    } else {
         individuoEscolhido = pop->melhorIndividuo2;
     }
     return individuoEscolhido;
 }
 
-int selecaoTorneio(populacao *pop)
-{
+int selecaoTorneio(populacao *pop) {
     int i, individuo_rand, individuo_esc;
 
-    individuo_esc=random_int(0, (tamPop-1) );
-    for (i=1;i<tamTorneio;i++){
-        individuo_rand=random_int(0, (tamPop-1) );
-        if ( pop->indiv[individuo_rand].fitness > pop->indiv[individuo_esc].fitness  )
-            individuo_esc=individuo_rand;
+    individuo_esc = random_int(0, (tamPop - 1));
+    for (i = 1; i < tamTorneio; i++) {
+        individuo_rand = random_int(0, (tamPop - 1));
+        if (pop->indiv[individuo_rand].fitness > pop->indiv[individuo_esc].fitness)
+            individuo_esc = individuo_rand;
     }
 
     return individuo_esc;
 }
 
-int ga_selecao(populacao *pop , int j )
-{
+int ga_selecao(populacao *pop, int j) {
     int individuoEscolhido;
 
-    if (elitismo == 1 && j < 2 ){
-        individuoEscolhido = selecaoElitismo( pop , j );
-    }
-    else {
-        individuoEscolhido = selecaoTorneio( pop );
+    if (elitismo == 1 && j < 2) {
+        individuoEscolhido = selecaoElitismo(pop, j);
+    } else {
+        individuoEscolhido = selecaoTorneio(pop);
     }
 
     return individuoEscolhido;

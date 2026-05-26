@@ -12,7 +12,7 @@ void ga_geracao(int gen) {
 
         // Reproducao
         ga_crossover(popVelha.indiv[pai1].cromossomo, popVelha.indiv[pai2].cromossomo, popNova.indiv[j].cromossomo,
-                  popNova.indiv[j + 1].cromossomo, j);
+                     popNova.indiv[j + 1].cromossomo, j);
 
 
         // Filho j
@@ -26,5 +26,4 @@ void ga_geracao(int gen) {
 
         j = j + 2; // incremento do �ndice do individuo
     } while (j < tamPop);
-
 }

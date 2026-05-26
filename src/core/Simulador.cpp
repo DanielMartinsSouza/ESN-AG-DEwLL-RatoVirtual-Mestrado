@@ -35,7 +35,7 @@ double *Simulador::readSensor(int dist) {
     return sensores;
 } //readSensor
 
-bool Simulador::execute(int acao, int dist, double* acoes, const int step) {
+bool Simulador::execute(int acao, int dist, double *acoes, const int step) {
     /*
         *Ação
     1 -- vira 45º
@@ -72,7 +72,6 @@ bool Simulador::execute(int acao, int dist, double* acoes, const int step) {
             } else {
                 //return false;
                 acoes[step] = 4;
-
             }
             break;
     } //switch

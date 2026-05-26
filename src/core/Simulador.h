@@ -8,6 +8,7 @@
 class Simulador {
 private:
     int sensor(int dist, int ang);
+
     double tamX; // tamanho do tabladoo eixo x
     double tamY; // tamanho do tabladoo eixo y
     double posX; // posição do centro do robô no eixo x
@@ -16,9 +17,12 @@ private:
     int raio; // raio do robô
 public:
     Simulador(double tamX, double tamY);
+
     ~Simulador() = default;
+
     double *readSensor(int dist);
-    bool execute(int action, int i, double* acoes, int step);
+
+    bool execute(int action, int i, double *acoes, int step);
 };
 
 
