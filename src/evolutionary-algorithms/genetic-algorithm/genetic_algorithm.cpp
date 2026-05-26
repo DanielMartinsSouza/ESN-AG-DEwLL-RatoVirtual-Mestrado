@@ -80,6 +80,7 @@ void algGen(int nroExec) {
 
         impressao(&popVelha, gen);
     } while (gen < maxGen);
+
     arq_saida(nroExec);
 }
 

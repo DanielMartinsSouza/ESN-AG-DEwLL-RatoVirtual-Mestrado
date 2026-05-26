@@ -4,21 +4,19 @@
 #include "../parameters/parameters.h"
 using namespace std;
 
-char nameDir[] = "output";
-
 void apaga_arquivos(int nroExec) {
     string nome;
 
-    nome = string(nameDir) + "/pop_" + to_string(nroExec) + ".dat";
+    nome = string(dirGlobal) + "/pop_" + to_string(nroExec) + ".dat";
     remove(nome.c_str());
 
-    nome = string(nameDir) + "/MelhoresIndividuos_" + to_string(nroExec) + ".dat";
+    nome = string(dirGlobal) + "/MelhoresIndividuos_" + to_string(nroExec) + ".dat";
     remove(nome.c_str());
 
-    nome = string(nameDir) + "/fit_" + to_string(nroExec) + ".dat";
+    nome = string(dirGlobal) + "/fit_" + to_string(nroExec) + ".dat";
     remove(nome.c_str());
 
-    nome = string(nameDir) + "/mfi_" + to_string(nroExec) + ".dat";
+    nome = string(dirGlobal) + "/mfi_" + to_string(nroExec) + ".dat";
     remove(nome.c_str());
 
     cout << "Arquivos apagados com sucesso!" << endl << endl;
@@ -29,7 +27,7 @@ void arq_saida(int nroExec) {
     int gene;
 
     // Media do Fitness da Populacao
-    string filename_fit = string(nameDir) + "/fit_" + to_string(nroExec) + ".dat";
+    string filename_fit = string(dirGlobal) + "/fit_" + to_string(nroExec) + ".dat";
     ofstream ofs_fit(filename_fit, ios::app);
     if (!ofs_fit.is_open()) {
         cout << "O arquivo de gravacao dos dados de Media do Fitness nao pode ser aberto " << endl;
@@ -42,7 +40,7 @@ void arq_saida(int nroExec) {
 
 
     // Fitness do Melhor Individuo de Cada Geracao
-    string filename_mfi = string(nameDir) + "/mfi_" + to_string(nroExec) + ".dat";
+    string filename_mfi = string(dirGlobal) + "/mfi_" + to_string(nroExec) + ".dat";
     ofstream ofs_mfi(filename_mfi, ios::app);
     if (!ofs_mfi.is_open()) {
         cout << "O arquivo de gravacao dos dados de Melhor Fitness nao pode ser aberto " << endl;
@@ -55,7 +53,7 @@ void arq_saida(int nroExec) {
 
 
     // Melhor Individuo de Cada Geracao
-    string filename_best = string(nameDir) + "/MelhoresIndividuos_" + to_string(nroExec) + ".dat";
+    string filename_best = string(dirGlobal) + "/MelhoresIndividuos_" + to_string(nroExec) + ".dat";
     ofstream ofs_best(filename_best, ios::app);
     if (ofs_best.is_open()) {
         for (i = 1; i <= maxGen; i++) {
@@ -75,7 +73,7 @@ void arq_saida(int nroExec) {
 
 void salv_pop(int nroExec) {
     int i, gene;
-    string filename = string(nameDir) + "/pop_" + to_string(nroExec) + ".dat";
+    string filename = string(dirGlobal) + "/pop_" + to_string(nroExec) + ".dat";
     ofstream ofs(filename);
 
     if (ofs.is_open()) {
