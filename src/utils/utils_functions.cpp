@@ -81,7 +81,7 @@ void multMatrixVect(double *y, double **A, int l_A, int c_A, double *x, int l_x)
 }
 
 double largEig(double **M, int l, int c) {
-    int i;
+    int i, k = 0;
     double temp, b;
     double *x = aloc_vectord(c);
     double *y = aloc_vectord(c);
@@ -94,7 +94,17 @@ double largEig(double **M, int l, int c) {
         temp = b;
         b = normEuc(y, c);
 
+        // PROTEÇÃO: Se a norma sumiu, a matriz não tem raio espectral > 0
+        if (b < 1e-10) {
+            delete[] y;
+            delete[] x;
+            return 0.0;
+        }
+
         for (i = 0; i < c; i++) x[i] = y[i] / b;
+
+        k++;
+        if (k > 1000) break; // Proteção contra oscilação infinita
     } while (fabs(b - temp) > 0.0001);
 
     delete[] y;
