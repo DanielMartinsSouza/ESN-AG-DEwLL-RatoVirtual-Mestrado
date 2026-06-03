@@ -69,7 +69,7 @@ void algGen(int nroExec) {
     inicializacao(nroExec); // procedimento para inicialização das variáveis e da população
 
     do {
-        gen = gen + 1; // número de gerações
+        gen = gen + 1;
         ga_geracao(gen);
         ga_estatistica(&popNova, gen);
 
@@ -86,18 +86,17 @@ void algGen(int nroExec) {
 
 void ga_run() {
     aloc_ag_parametros();
-
+    int seed = 1;
+    esn = new ESN(reservoir_size, sparsity, spectral_radius_d, n_out, input_size, n_examples, n_stab, seed);
     for (int nroExec = 0; nroExec < nroMaxExec; nroExec++) {
         bestFitness = numeric_limits<double>::min(); //menor double negativo
         random2 = new Random(1, nroExec + 1); // semente para gerar os numeros aleatorios
-        int seed = time(nullptr);
-        esn = new ESN(reservoir_size, sparsity, spectral_radius_d, n_out, input_size, n_examples, n_stab, seed);
         // Visualizacao
         cout << "\tExecucao: " << nroExec << endl << endl;
         algGen(nroExec); // chama a execucao do AG para uma semente aleatoria
         simulacao_salv_dados(seed, nroExec, dirGlobal);
         delete random2;
-        delete esn;
     } //for
+    delete esn;
     desaloc_ag_parametros();
 }

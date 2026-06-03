@@ -69,7 +69,7 @@ double LinkageLearning(alelo *x, alelo *parent, estVIG2 *eVIG_instance, double f
     // Variable importance for variable h
     df = fabs(xh.fitness - fx);
     if (df > EPS4)
-        eVIG_instance->wVert(g, df / dxh); // updating weight of vertex h (importance of variable h)
+        eVIG_instance->wVert(h, df / dxh); // updating weight of vertex h (importance of variable h)
 
     // Individual xhg: individual x with mutation in x[h] and x[g]
     xgh.cromossomo[g] = parent[g];

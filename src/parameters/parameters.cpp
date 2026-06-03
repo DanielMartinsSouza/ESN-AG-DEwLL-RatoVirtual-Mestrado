@@ -2,7 +2,7 @@
 
 // Metodos e Variaveis da ESN
 ESN *esn;
-int input_size = 8;
+int input_size = 6;
 int reservoir_size = 10;
 int n_out = 4;
 double spectral_radius_d = 0.95;
@@ -47,7 +47,7 @@ int nsteps = 300;
 int st_pos;
 double bestFitness;
 double *bestAcoes;
-int nForward; //numero de vezes que andou pra frente
+int nForward; //numero de vezes que andou para frente
 int nRot45;
 int nRotInv45;
 int nRot90;

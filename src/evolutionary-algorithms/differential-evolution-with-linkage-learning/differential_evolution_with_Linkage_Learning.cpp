@@ -133,13 +133,12 @@ void dewll(int n_run) {
     int gen = 0; // generation
     estVIG2 *eVIG_instance = new estVIG2(lcrom, CR_DE, LL_flag, crossover_type); // from class estVIG2 (estVIG2.h)
 
-    initiatePop(eVIG_instance, n_run, gen); // initiating population
+    initiatePop(eVIG_instance, n_run, gen);
 
-    // Iterations of the Optimizer
     do {
         gen++; // generation index
 
-        dewll_geracao(n_run, eVIG_instance); // generation procedure
+        dewll_geracao(n_run, eVIG_instance);
         dewll_estatistica(&popNova, n_run, eVIG_instance->n_edges_eVIG);
 
         // popVelha=popNova
@@ -179,20 +178,17 @@ void dewll(int n_run) {
 
 void dewll_run() {
     aloc_de_parametros();
-
+    int seed = 1;
+    esn = new ESN(reservoir_size, sparsity, spectral_radius_d, n_out, input_size, n_examples, n_stab, seed);
     for (int n_run = 0; n_run < nroMaxExec; n_run++) {
         bestFitness = numeric_limits<double>::min(); //menor double negativo
         random2 = new Random(1, n_run + 1); // semente para gerar os numeros aleatorios
-        int seed = time(nullptr);
-        esn = new ESN(reservoir_size, sparsity, spectral_radius_d, n_out, input_size, n_examples, n_stab, seed);
-        cout << "Run:" << n_run << ", random seed: " << n_run + 1 << endl;
-        //srand(n_run + 1); // random seed  (for run)
-        dewll(n_run); // run DE
+        cout << "Run:" << n_run << ", seed: " << n_run + 1 << endl;
+        dewll(n_run);
         simulacao_salv_dados(seed, n_run, dirGlobal);
         delete random2;
-        delete esn;
     }
-
+    delete esn;
     file_output(nroMaxExec, dirGlobal); // save data
     desaloc_de_parametros();
 }

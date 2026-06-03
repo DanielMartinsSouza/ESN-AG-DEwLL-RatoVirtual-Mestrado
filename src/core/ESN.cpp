@@ -1,6 +1,8 @@
 #include "ESN.h"
 
 #include <cmath>
+#include <fstream>
+#include <iomanip>
 #include <iostream>
 #include "../parameters/parameters.h"
 using namespace std;
@@ -68,10 +70,16 @@ void ESN::weights_init() {
     }
 
     int tentativas = 0;
+    double esparsidade_efetiva = sparsity;
+    if (reservoir_size <= 15 && esparsidade_efetiva < 0.5) {
+        esparsidade_efetiva = 0.5;
+    }
+
     do {
         for (i = 0; i < reservoir_size; i++) {
             for (j = 0; j < reservoir_size; j++) {
-                if (i == j || random_dou() > sparsity) {
+                // Usamos esparsidade_efetiva aqui
+                if (i == j || random_dou() > esparsidade_efetiva) {
                     W[i][j] = 0;
                 } else {
                     W[i][j] = (max_W - min_W) * random_dou() + min_W;
@@ -83,7 +91,10 @@ void ESN::weights_init() {
         tentativas++;
 
         if (tentativas > 100 && spectral_radius <= 0) {
-            sparsity += 0.05;
+
+            if (esparsidade_efetiva < 0.95) {
+                esparsidade_efetiva += 0.05;
+            }
             tentativas = 0;
         }
     } while (spectral_radius <= 1e-6);
@@ -95,6 +106,38 @@ void ESN::weights_init() {
             W[i][j] = (spectral_radius_d * W[i][j]) / spectral_radius;
         }
     }
+
+    string filename = string(dirGlobal) + "/weights" + ".dat";
+    ofstream ofs(filename);
+
+    if (!ofs.is_open()) {
+        cout << "O arquivo de gravacao dos dados de Pesos nao pode ser aberto: " << filename << endl;
+        exit(1);
+    }
+
+    ofs << fixed << setprecision(16);
+    ofs << spectral_radius << "\n";
+
+    for (i = 0; i < reservoir_size; i++) {
+        ofs << res_neurons[i].bias << (i == reservoir_size - 1 ? "" : " ");
+    }
+    ofs << "\n";
+
+    for (i = 0; i < reservoir_size; i++) {
+        for (j = 0; j < input_size; j++) {
+            ofs << W_in[i][j] << (j == input_size - 1 ? "" : " ");
+        }
+        ofs << "\n";
+    }
+
+    for (i = 0; i < reservoir_size; i++) {
+        for (j = 0; j < reservoir_size; j++) {
+            ofs << W[i][j] << (j == reservoir_size - 1 ? "" : " ");
+        }
+        ofs << "\n";
+    }
+
+    ofs.close();
 }
 
 void ESN::setWout(const double *weight) const {
