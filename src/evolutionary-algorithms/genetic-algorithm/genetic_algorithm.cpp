@@ -91,7 +91,6 @@ void ga_run() {
     for (int nroExec = 0; nroExec < nroMaxExec; nroExec++) {
         bestFitness = numeric_limits<double>::min(); //menor double negativo
         random2 = new Random(1, nroExec + 1); // semente para gerar os numeros aleatorios
-        // Visualizacao
         cout << "\tExecucao: " << nroExec << endl << endl;
         algGen(nroExec); // chama a execucao do AG para uma semente aleatoria
         simulacao_salv_dados(seed, nroExec, dirGlobal);

@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <filesystem>
 #include "../parameters/parameters.h"
 using namespace std;
 
@@ -54,6 +55,51 @@ ESN::~ESN() {
     }
     delete[] best_reservoir_activations_steps;
     delete[] best_output_activations_steps;
+}
+
+void ESN::save_ESN_weight_init(int &i, int &j, double spectral_radius) {
+    string filename = string(dirGlobal) + "/weights" + ".dat";
+    namespace fs = filesystem;
+
+    try {
+        fs::create_directories(dirGlobal);
+    }
+    catch (const fs::filesystem_error& e) {
+        cout << "Erro crítico ao criar os diretórios de saída: " << e.what() << endl;
+        exit(1);
+    }
+
+    ofstream ofs(filename);
+
+    if (!ofs.is_open()) {
+        cout << "O arquivo de gravacao dos dados de Pesos nao pode ser aberto: " << filename << endl;
+        exit(1);
+    }
+
+    ofs << fixed << setprecision(16);
+    ofs << spectral_radius << "\n";
+
+    for (i = 0; i < reservoir_size; i++) {
+        ofs << res_neurons[i].bias << (i == reservoir_size - 1 ? "" : " ");
+    }
+    ofs << "\n";
+
+    for (i = 0; i < reservoir_size; i++) {
+        for (j = 0; j < input_size; j++) {
+            ofs << W_in[i][j] << (j == input_size - 1 ? "" : " ");
+        }
+        ofs << "\n";
+    }
+
+    for (i = 0; i < reservoir_size; i++) {
+        for (j = 0; j < reservoir_size; j++) {
+            ofs << W[i][j] << (j == reservoir_size - 1 ? "" : " ");
+        }
+        ofs << "\n";
+    }
+
+    ofs.close();
+    return false;
 }
 
 void ESN::weights_init() {
@@ -107,37 +153,7 @@ void ESN::weights_init() {
         }
     }
 
-    string filename = string(dirGlobal) + "/weights" + ".dat";
-    ofstream ofs(filename);
-
-    if (!ofs.is_open()) {
-        cout << "O arquivo de gravacao dos dados de Pesos nao pode ser aberto: " << filename << endl;
-        exit(1);
-    }
-
-    ofs << fixed << setprecision(16);
-    ofs << spectral_radius << "\n";
-
-    for (i = 0; i < reservoir_size; i++) {
-        ofs << res_neurons[i].bias << (i == reservoir_size - 1 ? "" : " ");
-    }
-    ofs << "\n";
-
-    for (i = 0; i < reservoir_size; i++) {
-        for (j = 0; j < input_size; j++) {
-            ofs << W_in[i][j] << (j == input_size - 1 ? "" : " ");
-        }
-        ofs << "\n";
-    }
-
-    for (i = 0; i < reservoir_size; i++) {
-        for (j = 0; j < reservoir_size; j++) {
-            ofs << W[i][j] << (j == reservoir_size - 1 ? "" : " ");
-        }
-        ofs << "\n";
-    }
-
-    ofs.close();
+    save_ESN_weight_init(i, j, spectral_radius);
 }
 
 void ESN::setWout(const double *weight) const {

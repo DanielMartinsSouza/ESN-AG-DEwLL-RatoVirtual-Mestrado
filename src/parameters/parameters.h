@@ -51,11 +51,13 @@ extern bool elitismo; // true: elitismo ; false: sem elitismo
 extern int tamTorneio; // tamanho do torneio (usado na selecao por torneio)
 extern int nroMaxExec; // numero de repeticoes do AG
 extern int tamPop, lcrom, maxGen;
-
+extern int ag_crossover_type; // crossover type: 1 - um ponto; 2 - dois pontos; 3 - uniforme
 //DE
 void dewll_run();
 
 void dewll_estatistica(populacao *pop, int n_run, int n_edges_eVIG);
+
+void dewll_geracao(int n_run, estVIG2 *eVIG_instance);
 
 void dewll_mutation(alelo *offspring, int j);
 
@@ -71,7 +73,7 @@ extern int stop_cr; // stop_criterion: 0-time; 1-nfeval
 extern int stop_flag; // stop flag
 extern long int nfeval; // number of fitness evaluations
 extern double CR_DE; // crossover probability: DE parameter CR
-extern int crossover_type; // crossover type: 1 - Binomial Crossover; 2 - VIntX; 3 - GbinX
+extern int de_crossover_type; // crossover type: 1 - Binomial Crossover; 2 - VIntX; 3 - GbinX
 extern int mutation_type; // mutation type: 1 - DE/rand/1; 2 - DE/best/1
 extern long int max_nfeval; // maximum nfeval for experiments with maximum number of fitness evaluations
 extern double pLL; // probability of testing LL in an offspring

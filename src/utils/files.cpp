@@ -104,7 +104,7 @@ void file_output(int total_runs, string dirDE) {
     string common_suffix = "_f_N" + to_string(N) +
                            "_ll" + to_string(LL_flag) +
                            "_m" + to_string(mutation_type) +
-                           "_c" + to_string(crossover_type) + ".dat";
+                           "_c" + to_string(de_crossover_type) + ".dat";
 
     // 3. Best fitness (BFI)
     string filename_bfi = dirDE + "/bfi" + common_suffix;

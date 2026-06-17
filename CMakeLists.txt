@@ -30,4 +30,5 @@ add_executable(ESN_AG_DEwLL_RatoVirtual main.cpp
         src/core/Graph.cpp
         src/core/Graph.h
         src/evolutionary-algorithms/differential-evolution-with-linkage-learning/de_linkage_learning.cpp
+        src/evolutionary-algorithms/differential-evolution-with-linkage-learning/de_geracao.cpp
 )

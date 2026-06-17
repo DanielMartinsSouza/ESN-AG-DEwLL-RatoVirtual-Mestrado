@@ -25,6 +25,7 @@ int maxGen = 500; //500 // numero maximo de geracoes
 int lcrom = (reservoir_size + 1) * n_out;
 double taxaMut = 1.0 / lcrom; // taxa de mutacao
 int tamPop = 100;
+int ag_crossover_type = 2;
 
 // Variaveis DE
 double **Madj_m; // Mean Adjacency Matrix (2-variable interaction)
@@ -35,7 +36,7 @@ int stop_cr = 1; // stop_criterion: 0-time; 1-nfeval
 int stop_flag; // stop flag
 long int nfeval; // number of fitness evaluations
 double CR_DE = 0.9; // crossover probability: DE parameter CR
-int crossover_type = 2; // crossover type: 1 - Binomial Crossover; 2 - VIntX; 3 - GbinX
+int de_crossover_type = 2; // crossover type: 1 - Binomial Crossover; 2 - VIntX; 3 - GbinX
 int mutation_type = 2; // mutation type: 1 - DE/rand/1; 2 - DE/best/1
 long int max_nfeval = 50000; // maximum nfeval for experiments with maximum number of fitness evaluations
 double pLL = 0.2; // probability of testing LL in an offspring

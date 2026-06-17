@@ -30,6 +30,8 @@ public:
 
     ~ESN();
 
+    void save_ESN_weight_init(int &i, int &j, double spectral_radius);
+
     void setWout(const double *weight) const;
 
     void clean_z();
