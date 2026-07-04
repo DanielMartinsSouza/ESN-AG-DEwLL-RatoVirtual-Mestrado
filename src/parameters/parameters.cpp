@@ -38,7 +38,7 @@ long int nfeval; // number of fitness evaluations
 double CR_DE = 0.9; // crossover probability: DE parameter CR
 int de_crossover_type = 2; // crossover type: 1 - Binomial Crossover; 2 - VIntX; 3 - GbinX
 int mutation_type = 2; // mutation type: 1 - DE/rand/1; 2 - DE/best/1
-long int max_nfeval = 50000; // maximum nfeval for experiments with maximum number of fitness evaluations
+long int max_nfeval = 75000; // maximum nfeval for experiments with maximum number of fitness evaluations
 double pLL = 0.2; // probability of testing LL in an offspring
 double F_DE = 0.5; // differential weight: DE parameter F
 

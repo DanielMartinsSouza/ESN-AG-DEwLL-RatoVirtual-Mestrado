@@ -99,7 +99,6 @@ void ESN::save_ESN_weight_init(int &i, int &j, double spectral_radius) {
     }
 
     ofs.close();
-    return false;
 }
 
 void ESN::weights_init() {

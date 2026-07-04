@@ -58,7 +58,7 @@ void run_hyperparameter_tuning_AG() {
 
     for (int cross_type : crossover_configs) {
         ag_crossover_type = cross_type;
-        string cross_str = "AGCC" + to_string(de_crossover_type);
+        string cross_str = "AGCC" + to_string(ag_crossover_type);
 
         for (double cross : taxaCross_configs) {
             taxaCross = cross;
@@ -73,7 +73,7 @@ void run_hyperparameter_tuning_AG() {
                     string pop_str = "Pop" + to_string(pop);
                     string mut_str = "Mut" + to_string((int)fator_mut) + "lcrom";
 
-                    dirGlobal = base_path + cross_str + "/" + cross_str + "/" + pop_str + "/" + mut_str;
+                    dirGlobal = base_path + cross_str + "/" + cr_str + "/" + pop_str + "/" + mut_str;
 
                     cout << "\n=========================================" << endl;
                     cout << "Executando AG (" << cross_str << ") com:" << endl;
@@ -139,10 +139,65 @@ void run_hyperparameter_tuning_DE() {
     cout << "\n Ajuste de hiperparâmetros do DEwLL concluído!" << endl;
 }
 
+void run_best_models_comparison() {
+    vector<int> neurons_configs = {20, 30, 40, 50};
+    vector<double> beta_configs = {0.5, 6.0};
+
+    string base_path = "/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/Data/Experimento_Final/";
+
+
+    for (const int size : neurons_configs) {
+        reservoir_size = size;
+        lcrom = (reservoir_size + 1) * n_out;
+
+        string size_folder = to_string(reservoir_size) + "Neuronios/";
+
+        for (double b : beta_configs) {
+            beta = b;
+
+            string beta_str = (b == 0.5) ? "05" : "6";
+            string beta_folder = "Beta" + beta_str + "/";
+
+            string path_prefix = base_path + size_folder + beta_folder;
+
+            ag_crossover_type = 2;
+            taxaCross = 0.4;
+            tamPop = 150;
+            taxaMut = 1.0 / lcrom;
+
+            dirGlobal = path_prefix + "AG";
+
+            cout << "\n=========================================" << endl;
+            cout << "Executando MELHOR AG (" << reservoir_size << " Neurônios | Beta " << beta_str << ")" << endl;
+            cout << " -> Config: AGCC" << ag_crossover_type << " | CR: " << taxaCross << " | Pop: " << tamPop << " | Mut: " << taxaMut << endl;
+            cout << " -> Diretorio: " << dirGlobal << endl;
+            cout << "=========================================" << endl;
+
+            ga_run();
+
+            de_crossover_type = 3;
+            F_DE = 0.5;
+            CR_DE = 0.8;
+            tamPop = 100;
+
+            dirGlobal = path_prefix + "DEwLL";
+
+            cout << "\n=========================================" << endl;
+            cout << "Executando MELHOR DEwLL (" << reservoir_size << " Neurônios | Beta " << beta_str << ")" << endl;
+            cout << " -> Config: DECC" << de_crossover_type << " | F: " << F_DE << " | CR: " << CR_DE << " | Pop: " << tamPop << endl;
+            cout << " -> Diretorio: " << dirGlobal << endl;
+            cout << "=========================================" << endl;
+
+            dewll_run();
+        }
+    }
+    cout << "\n--- Todos os experimentos com os melhores modelos foram finalizados! ---" << endl;
+}
+
 int main() {
     //run_hyperparameter_tuning_AG();
-    run_hyperparameter_tuning_DE();
+    //run_hyperparameter_tuning_DE();
     //run_all_models();
-
+    run_best_models_comparison();
     return 0;
 }

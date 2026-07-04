@@ -142,8 +142,7 @@ void estVIG2::VIntCrossover_DE(double *parent1, double *parent2, double *offspri
     // statistics
     int max_size = 0;
     n_cross++; // number of times that crossover is applied
-
-
+    
     // Assigning common variables
     for (i = 0; i < N; i++) {
         //if ( parent1[i]!=parent2[i] ){
