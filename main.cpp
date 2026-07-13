@@ -53,7 +53,7 @@ void run_hyperparameter_tuning_AG() {
     vector<double> taxaMut_fatores = {1.0, 2.0, 3.0};
     vector<int> crossover_configs = {1, 2, 3};
 
-    string base_path = "/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/Data/Tuning_AG_07072026/";
+    string base_path = "/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/Data/Tuning_AG_11072026/";
     cout << "Grid Search de Hiperparâmetros para o AG" << endl;
 
     for (int cross_type : crossover_configs) {
@@ -65,7 +65,7 @@ void run_hyperparameter_tuning_AG() {
 
             for (int pop : tamPop_configs) {
                 tamPop = pop;
-                maxGen = (50100/tamPop)-1;
+                maxGen = (50000/tamPop)-1;
                 for (double fator_mut : taxaMut_fatores) {
                     taxaMut = fator_mut / lcrom;
 
@@ -102,7 +102,7 @@ void run_hyperparameter_tuning_DE() {
     vector<int> tamPop_configs = {50, 100, 150};
     vector<int> crossover_configs = {1, 2, 3};
 
-    string base_path = "/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/Data/Tuning_DE_07072026/";
+    string base_path = "/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/Data/Tuning_DE_11072026/";
     cout << "Grid Search de Hiperparâmetros para o DEwLL" << endl;
 
     for (int cross_type : crossover_configs) {
@@ -143,7 +143,7 @@ void run_best_models_comparison() {
     vector<int> neurons_configs = {20, 30, 40, 50};
     vector<double> beta_configs = {0.5, 6.0};
 
-    string base_path = "/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/Data/Experimento_Final_08072026/";
+    string base_path = "/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/Data/Experimento_Final_11072026/";
 
     for (const int size : neurons_configs) {
         reservoir_size = size;
@@ -161,8 +161,9 @@ void run_best_models_comparison() {
 
             ag_crossover_type = 2;
             taxaCross = 0.4;
-            tamPop = 150;
+            tamPop = 100;
             taxaMut = 1.0 / lcrom;
+            maxGen = (50000/tamPop)-1;
 
             dirGlobal = path_prefix + "AG";
 
@@ -194,8 +195,8 @@ void run_best_models_comparison() {
 }
 
 int main() {
-    run_hyperparameter_tuning_AG();
-    run_hyperparameter_tuning_DE();
-    //run_best_models_comparison();
+    //run_hyperparameter_tuning_AG();
+    //run_hyperparameter_tuning_DE();
+    run_best_models_comparison();
     return 0;
 }
