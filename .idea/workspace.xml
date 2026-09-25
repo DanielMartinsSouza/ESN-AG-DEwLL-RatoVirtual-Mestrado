@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/GlobalSettingsUpgraded/IsUpgraded/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/OptionsDialog/SelectedPageId/@EntryValue" value="CppIncludesOrderOptions" type="string" />
+    <option name="/Default/RiderDebugger/RiderRestoreDecompile/RestoreDecompileSetting/@EntryValue" value="false" type="bool" />
+  </component>
+  <component name="BackgroundAgentGlobalSettings">
+    <option name="selectedModelId" value="auto" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeReloadState">
+    <option name="reloaded" value="true" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated>
+      <config projectName="ESN_AG_DEwLL_RatoVirtual" targetName="ESN_AG_DEwLL_RatoVirtual" />
+    </generated>
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="862cd55e-fb3e-4822-be3c-a5a684e0aa85" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/editor.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="CopilotChats">
+    <option name="panelChat">
+      <chat>
+        <option name="activeSessionId" value="ed82e50d-c1d3-48f2-bc60-5fc2c4357eaf" />
+        <option name="sessions">
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="eb7174c2-13a6-4950-8da6-3f17e8ba7f53" />
+            <option name="modeId" value="Ask" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="status" value="Completed" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="ebc20394-050e-4558-9d21-af513a632065" />
+            <option name="modeId" value="Ask" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="05b9e5b1-93a4-4cc1-b262-c2dad4c190ae" />
+            <option name="modeId" value="Ask" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="59c23d60-9095-4759-952f-be6e7bd23839" />
+            <option name="modeId" value="Ask" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="b06e5e1e-2188-468b-93f4-238eb0b0cbff" />
+            <option name="modeId" value="Ask" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="0fb5ad4c-4cba-476b-a676-6c28026801a0" />
+            <option name="modeId" value="Ask" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+          <session>
+            <option name="chatType" value="PANEL" />
+            <option name="id" value="ed82e50d-c1d3-48f2-bc60-5fc2c4357eaf" />
+            <option name="modeId" value="Ask" />
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+            <option name="targetType" value="LOCAL" />
+          </session>
+        </option>
+        <option name="type" value="PANEL" />
+      </chat>
+    </option>
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual" value="3E9Fs2Kcq7PBP94RD16lZ7RaDMO" />
+      <entry key="_/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/.idea" value="3GdKWNTvO5p8W8qA2TlmamulN6M" />
+    </persistenceIdMap>
+  </component>
+  <component name="CopilotUserSelectedModel">
+    <selectedModels>
+      <entry key="agent-panel" value="Auto" />
+      <entry key="chat-panel" value="Auto" />
+    </selectedModels>
+  </component>
+  <component name="CurrentDebugProfile">
+    <option name="debugProfileId" value="c9ddad80-e492-47ba-b91d-5a9322fb19b1" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file:///usr/include/x86_64-linux-gnu/bits/mathcalls.h" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="huhp14oL" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.6208447091509555" />
+      <entry key="MS500" value="2.8608769179595113" />
+      <entry key="S2" value="6.214754551120651" />
+      <entry key="S5" value="8.557430813718334" />
+      <entry key="S10" value="9.782493961657995" />
+      <entry key="S30" value="17.55409852059935" />
+      <entry key="S60" value="34.020540589302776" />
+      <entry key="M2" value="62.28463531737067" />
+      <entry key="M5" value="123.78318449949157" />
+      <entry key="M10" value="208.72485726413257" />
+      <entry key="M15" value="273.5315950097442" />
+      <entry key="M30" value="383.2894433437975" />
+      <entry key="H1" value="466.0878362058945" />
+      <entry key="H2" value="517.4504640140876" />
+      <entry key="H4" value="547.2031534795824" />
+      <entry key="D1" value="807.5986756695368" />
+      <entry key="W1" value="2225.1876889382265" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="2.1904171296050138E-145" />
+      <entry key="S10" value="6.471923526697408E-73" />
+      <entry key="S30" value="1.3659611923966369E-24" />
+      <entry key="S60" value="1.6517677137984266E-12" />
+      <entry key="M2" value="1.8172643248000844E-6" />
+      <entry key="M5" value="0.007662457887063881" />
+      <entry key="M10" value="0.12379302964722996" />
+      <entry key="M15" value="0.3129489448730552" />
+      <entry key="M30" value="0.7911365084102181" />
+      <entry key="H1" value="1.2578843018387873" />
+      <entry key="H2" value="1.586623140275519" />
+      <entry key="H4" value="1.839986767351124" />
+      <entry key="D1" value="17.70450260960997" />
+      <entry key="W1" value="176.47235601447207" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.5519339299940353" />
+      <entry key="MS500" value="2.8353139884937244" />
+      <entry key="S2" value="6.199666377660124" />
+      <entry key="S5" value="8.548979407740289" />
+      <entry key="S10" value="9.777643531515391" />
+      <entry key="S30" value="17.551131645917188" />
+      <entry key="S60" value="34.017377939843676" />
+      <entry key="M2" value="62.281225135756266" />
+      <entry key="M5" value="123.78605629549729" />
+      <entry key="M10" value="208.84202377300787" />
+      <entry key="M15" value="273.83748001214667" />
+      <entry key="M30" value="384.0744730006407" />
+      <entry key="H1" value="467.3415829813388" />
+      <entry key="H2" value="519.0346602539347" />
+      <entry key="H4" value="549.0417829089583" />
+      <entry key="D1" value="825.3020652723865" />
+      <entry key="W1" value="2401.6592100808207" />
+    </decayedShown>
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2026" />
+    <option name="minorVersion" value="1.2" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3E9Fs2Kcq7PBP94RD16lZ7RaDMO" />
+  <component name="ProjectSessionTemplates">
+    <option name="inlineTemplate">
+      <template>
+        <option name="modeId" value="InlineAgent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_family" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="LOCAL" />
+      </template>
+    </option>
+    <option name="panelTemplate">
+      <template>
+        <option name="modeId" value="Ask" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="LOCAL" />
+      </template>
+    </option>
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CMake Application.ESN_AG_DEwLL_RatoVirtual.executor&quot;: &quot;Run&quot;,
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.west.config.association.type.startup.service&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/Data&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;/home/daniel/Documentos/Mestrado/ESN-AG-DEwLL-RatoVirtual/main.cpp&quot;,
+    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;settings.sync&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Data" />
+      <recent name="$PROJECT_DIR$/DataNew" />
+      <recent name="$PROJECT_DIR$/Data/50Neuronios/Beta6" />
+      <recent name="$PROJECT_DIR$/Data/50Neuronios/Beta05" />
+      <recent name="$PROJECT_DIR$/Data/40Neuronios/Beta6" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/Data/Tuning_AG/AGCC2" />
+      <recent name="$PROJECT_DIR$/DataLLParameters" />
+      <recent name="$PROJECT_DIR$/DataTesteAntigo" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="ESN_AG_DEwLL_RatoVirtual" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="ESN_AG_DEwLL_RatoVirtual" TARGET_NAME="ESN_AG_DEwLL_RatoVirtual" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="ESN_AG_DEwLL_RatoVirtual" RUN_TARGET_NAME="ESN_AG_DEwLL_RatoVirtual">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SelectedDebugProfileService">{
+  &quot;profileIdByStamp&quot;: [
+    {
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.ESN_AG_DEwLL_RatoVirtual&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
+      },
+      &quot;second&quot;: &quot;c9ddad80-e492-47ba-b91d-5a9322fb19b1&quot;
+    }
+  ],
+  &quot;modificationCount&quot;: 4
+}</component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="862cd55e-fb3e-4822-be3c-a5a684e0aa85" name="Changes" comment="" />
+      <created>1779583081702</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1779583081702</updated>
+      <workItem from="1779583083115" duration="2896000" />
+      <workItem from="1779586101806" duration="3487000" />
+      <workItem from="1779650078876" duration="18978000" />
+      <workItem from="1779716878040" duration="31973000" />
+      <workItem from="1779817161106" duration="17392000" />
+      <workItem from="1779977190519" duration="1165000" />
+      <workItem from="1779978373349" duration="6266000" />
+      <workItem from="1779986460527" duration="1427000" />
+      <workItem from="1779988460318" duration="8044000" />
+      <workItem from="1780063676341" duration="105000" />
+      <workItem from="1780063946871" duration="7204000" />
+      <workItem from="1780316620557" duration="29058000" />
+      <workItem from="1780515406806" duration="6667000" />
+      <workItem from="1780942581467" duration="6767000" />
+      <workItem from="1780959134040" duration="9655000" />
+      <workItem from="1781053741012" duration="4000" />
+      <workItem from="1781053802463" duration="10000" />
+      <workItem from="1781055841176" duration="9293000" />
+      <workItem from="1781119102030" duration="2589000" />
+      <workItem from="1781199376328" duration="7967000" />
+      <workItem from="1781489846121" duration="1275000" />
+      <workItem from="1781543430650" duration="219000" />
+      <workItem from="1781543667577" duration="14270000" />
+      <workItem from="1781701278319" duration="685000" />
+      <workItem from="1781703227697" duration="1431000" />
+      <workItem from="1781708885701" duration="12925000" />
+      <workItem from="1781873278772" duration="6000" />
+      <workItem from="1782143178899" duration="51000" />
+      <workItem from="1782143250058" duration="1965000" />
+      <workItem from="1782145596740" duration="7349000" />
+      <workItem from="1782228018278" duration="1834000" />
+      <workItem from="1782481155658" duration="13355000" />
+      <workItem from="1782913563685" duration="459000" />
+      <workItem from="1782914583142" duration="9424000" />
+      <workItem from="1783127123161" duration="751000" />
+      <workItem from="1783217664436" duration="2251000" />
+      <workItem from="1783303786021" duration="427000" />
+      <workItem from="1783304322176" duration="2163000" />
+      <workItem from="1783434984511" duration="19611000" />
+      <workItem from="1783573888912" duration="9625000" />
+      <workItem from="1783716883731" duration="2149000" />
+      <workItem from="1783742349929" duration="436000" />
+      <workItem from="1783742916704" duration="1554000" />
+      <workItem from="1783887882345" duration="2566000" />
+      <workItem from="1784103222598" duration="19000" />
+      <workItem from="1784103349220" duration="7000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VCPKGProject">
+    <isAutomaticCheckingOnLaunch value="false" />
+    <isAutomaticFoundErrors value="true" />
+    <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>
